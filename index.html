@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bloomit 모바일 와이어프레임 v0.1</title>
 <style>
 :root{--ink:#24272d;--muted:#858b96;--line:#e7e9ed;--bg:#f6f7f9;--soft:#f0f2f5;--accent:#343941;
@@ -12,16 +12,16 @@ body{margin:0;background:#e9ebef;color:var(--ink);font-family:Inter,Pretendard,"
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 .phone{position:relative;width:390px;height:844px;background:#fff;border-radius:38px;box-shadow:0 20px 60px rgba(30,40,50,.18);overflow:hidden;display:flex;flex-direction:column}
 html{-webkit-text-size-adjust:100%;touch-action:manipulation}*{-webkit-tap-highlight-color:transparent}button,.chip,[onclick]{touch-action:manipulation}
-@media(max-width:430px){html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{background:#fff;display:block;min-height:0}.phone{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}
-input,select,textarea{font-size:16px!important}.dc .pf input[type=date]{font-size:16px!important}
-.tabs{padding-bottom:calc(14px + env(safe-area-inset-bottom))}.inp{padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
+@media(max-width:430px){html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{background:#fff;display:block;min-height:0}.phone{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}.top{padding-top:8px!important;min-height:56px}.onb{padding-top:40px}.onbsk{top:10px}input,select,textarea{font-size:16px!important}.dc .pf input[type=date]{font-size:16px!important}}
 .scr{display:none;flex:1;min-height:0;flex-direction:column}
 .scr.on{display:flex}
 .body{flex:1;overflow-y:auto;padding:0 18px 20px;scrollbar-width:none}
 .body::-webkit-scrollbar{display:none}
 .top{display:flex;align-items:center;justify-content:space-between;padding:22px 18px 10px;min-height:64px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.4px}
-.ib{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:17px;color:var(--ink);position:relative}
+.ib{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:17px;color:var(--ink);position:relative}
+.ib .bkc{font-size:32px;line-height:1;padding-bottom:4px}
+.ib:active{background:#f1f2f5}
 .ib .dot{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:#ef6b6b}
 .tabs{display:flex;border-top:1px solid var(--line);padding:6px 6px 14px;background:#fff}
 .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted);padding:6px 0}
@@ -200,7 +200,7 @@ h2{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.6px}
 .pf{display:block}.pf span{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 5px 3px}
 .pf input{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:15px;background:#fafbfa;outline:0;box-sizing:border-box}
 .prow{display:flex;justify-content:space-between;align-items:center;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;font-size:14.5px;font-weight:600;background:#fff}
-.psave{height:48px;border-radius:13px;background:var(--accent);color:#fff;font-weight:800;font-size:15px}.psave.dis{opacity:.35}.dlg .db .y.dis{opacity:.35}.pback{font-size:22px;width:30px;height:30px;margin-right:6px;color:var(--muted)}.dlg .dc{max-height:88%;overflow:auto}
+.psave{height:48px;border-radius:13px;background:var(--accent);color:#fff;font-weight:800;font-size:15px}.psave.dis{opacity:.35}.dlg .db .y.dis{opacity:.35}.pback{font-size:30px;width:38px;height:38px;margin-right:6px;color:var(--muted)}.dlg .dc{max-height:88%;overflow:auto}
 .avs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;justify-items:center}.avs button{width:64px;height:64px;border-radius:50%;font-size:22px;font-weight:800}
 .pwi{display:block;width:100%;box-sizing:border-box;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:14.5px;margin-bottom:8px;outline:0}.pwe{color:#e5484d;font-size:12.5px;min-height:18px}
 .dlg .db .y.red{background:#e5484d}
@@ -412,13 +412,13 @@ h2{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.6px}
 
 <!-- 인터뷰 -->
 <section class="scr" id="s-new">
- <div class="top" style="padding:18px 14px 8px"><button class="ib" onclick="newBack()">‹</button><div class="nprog"><i id="nprog"></i></div><span style="width:34px"></span></div>
+ <div class="top" style="padding:18px 14px 8px"><button class="ib" onclick="newBack()"><span class="bkc">‹</span></button><div class="nprog"><i id="nprog"></i></div><span style="width:34px"></span></div>
  <div class="body" id="newBody" style="padding:18px 20px 20px"></div>
  <div class="nfoot" id="newFoot"></div>
 </section>
 <section class="scr" id="s-chat">
  <div class="top" id="chatTop" style="border-bottom:1px solid var(--line);padding:18px 14px 10px">
-  <button class="ib" onclick="nav('home')">‹</button>
+  <button class="ib" onclick="nav('home')"><span class="bkc">‹</span></button>
   <div style="font-weight:800;font-size:15px" id="chatTitle">교내 해커톤</div>
   <div id="chatFlower"></div>
  </div>
@@ -431,7 +431,7 @@ h2{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.6px}
 
 <section class="scr" id="s-bot">
  <div class="top" style="border-bottom:1px solid var(--line);padding:18px 14px 10px">
-  <button class="ib" onclick="closeBot()">‹</button>
+  <button class="ib" onclick="closeBot()"><span class="bkc">‹</span></button>
   <div id="botTitle" style="font-weight:800;font-size:15px;text-align:center">챗봇</div>
   <div id="botFlower" style="width:36px"></div>
  </div>
@@ -453,7 +453,7 @@ h2{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.6px}
 
 <!-- 활동 상세 -->
 <section class="scr" id="s-detail">
- <div class="top" style="padding-bottom:0"><button class="ib" onclick="nav('arch')">‹</button><div class="ib">⋯</div></div>
+ <div class="top" style="padding-bottom:0"><button class="ib" onclick="nav('arch')"><span class="bkc">‹</span></button><div class="ib">⋯</div></div>
  <div class="body">
   <div style="display:flex;gap:14px;align-items:center;margin-top:6px">
    <div style="flex:1;min-width:0"><div id="dTitle" style="font-weight:800;font-size:19px;letter-spacing:-.4px">교내 해커톤</div><div id="dDate" class="sub" style="margin:4px 0 8px">2026.11.15 — 11.17</div><div id="dTags"><span class="tag g">공모전</span><span class="tag">협업</span></div></div>
@@ -586,7 +586,7 @@ function onbNext(){if(onbI>=ONB.length-1){onbClose();return;}onbI++;onbRender();
 function onbClose(){document.getElementById('onb').classList.remove('on');}
 let AF='';function archGo(n){AT='';AF=n;document.getElementById('archHome').style.display='none';document.getElementById('archSearch').style.display='none';
  const i=FOL.findIndex(f=>f.n===n),ed=i>0;
- document.getElementById('archTop').innerHTML='<button class="ib" onclick="archBack()" aria-label="뒤로">‹</button><div style="font-weight:800;font-size:16px;text-align:center;flex:1">'+n+'</div>'+'<button class="ib archAdd" onclick="archNew(AF)" aria-label="기록 추가">＋</button>';
+ document.getElementById('archTop').innerHTML='<button class="ib" onclick="archBack()" aria-label="뒤로"><span class="bkc">‹</span></button><div style="font-weight:800;font-size:16px;text-align:center;flex:1">'+n+'</div>'+'<button class="ib archAdd" onclick="archNew(AF)" aria-label="기록 추가">＋</button>';
  document.getElementById('archList').style.display='block';archRender();}
 function archNew(n){newOpen();if(n!=='전체 기록')NW.folder=n;newRender();}
 function archRender(){const l=document.getElementById('archList');
@@ -997,10 +997,12 @@ function calAdd(){dlgShow('＋ 활동 추가','<div class="sub" style="margin:-2
 renderCal();
 onbOpen();
 
-/* 모바일 사파리: 키보드가 올라와도 헤더(꽃 현황)가 밀려 올라가지 않게 화면을 보이는 영역에 고정 */
+
+
+/* 모바일: 주소창/키보드로 보이는 영역이 달라져도 화면이 그 영역에 딱 맞게(여백 없이), 헤더가 밀려 올라가지 않게 */
 (function(){const vv=window.visualViewport;if(!vv||!matchMedia('(max-width:430px)').matches)return;const ph=document.querySelector('.phone');
- const f=()=>{ph.style.height=vv.height+'px';ph.style.transform='translateY('+vv.offsetTop+'px)';if(window.scrollY)window.scrollTo(0,0);const c=document.getElementById('chat');if(c&&cur==='chat')c.scrollTop=c.scrollHeight;};
- vv.addEventListener('resize',f);vv.addEventListener('scroll',f);document.addEventListener('focusin',()=>setTimeout(f,300));f();})();
+ const f=()=>{ph.style.height=vv.height+'px';ph.style.transform='translateY('+vv.offsetTop+'px)';if(window.scrollY)window.scrollTo(0,0);};
+ vv.addEventListener('resize',f);vv.addEventListener('scroll',f);document.addEventListener('focusin',()=>setTimeout(()=>{f();const c=document.getElementById('chat');if(c&&cur==='chat')c.scrollTop=c.scrollHeight;},300));f();})();
 </script>
 </body>
 </html>
