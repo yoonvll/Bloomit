@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Bloomit 모바일 와이어프레임 v0.1</title>
 <style>
 :root{--ink:#24272d;--muted:#858b96;--line:#e7e9ed;--bg:#f6f7f9;--soft:#f0f2f5;--accent:#343941;
@@ -12,7 +12,9 @@ body{margin:0;background:#e9ebef;color:var(--ink);font-family:Inter,Pretendard,"
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 .phone{position:relative;width:390px;height:844px;background:#fff;border-radius:38px;box-shadow:0 20px 60px rgba(30,40,50,.18);overflow:hidden;display:flex;flex-direction:column}
 html{-webkit-text-size-adjust:100%;touch-action:manipulation}*{-webkit-tap-highlight-color:transparent}button,.chip,[onclick]{touch-action:manipulation}
-@media(max-width:430px){body{background:#fff;display:block}.phone{width:100%;height:100vh;border-radius:0;box-shadow:none}input,select,textarea{font-size:16px!important}.dc .pf input[type=date]{font-size:16px!important}}
+@media(max-width:430px){html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{background:#fff;display:block;min-height:0}.phone{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}
+input,select,textarea{font-size:16px!important}.dc .pf input[type=date]{font-size:16px!important}
+.tabs{padding-bottom:calc(14px + env(safe-area-inset-bottom))}.inp{padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
 .scr{display:none;flex:1;min-height:0;flex-direction:column}
 .scr.on{display:flex}
 .body{flex:1;overflow-y:auto;padding:0 18px 20px;scrollbar-width:none}
@@ -339,7 +341,7 @@ h2{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.6px}
 
 .onb{position:absolute;inset:0;z-index:30;background:#fff;display:none;flex-direction:column;align-items:center;padding:54px 22px 26px}.onb.on{display:flex}
 .onbsk{position:absolute;top:20px;right:18px;font-size:13px;font-weight:700;color:#8a8f98;padding:6px 8px;z-index:2}
-.onbill{width:100%;height:430px;flex:none;border-radius:30px;background:#eef7f1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.onbill{width:100%;height:430px;flex:0 1 430px;min-height:200px;border-radius:30px;background:#eef7f1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
 .onbk{flex:none;margin-top:26px;font-size:12px;font-weight:800;color:#2f9a6c;background:#e3f4ea;border-radius:999px;padding:5px 12px}
 .onbt{white-space:pre-line;line-height:1.32;font-size:24px;font-weight:800;letter-spacing:-.6px;text-align:center;margin-top:12px}.onbd{font-size:14.5px;color:#6b717d;text-align:center;line-height:1.6;margin:10px 0 0;white-space:pre-line;flex:1}
 .onbdots{display:flex;gap:7px;margin:8px 0 16px}.onbdots i{width:7px;height:7px;border-radius:50%;background:#dfe2e7}.onbdots i.on{background:var(--ink);width:20px;border-radius:4px}
@@ -995,7 +997,10 @@ function calAdd(){dlgShow('＋ 활동 추가','<div class="sub" style="margin:-2
 renderCal();
 onbOpen();
 
-
+/* 모바일 사파리: 키보드가 올라와도 헤더(꽃 현황)가 밀려 올라가지 않게 화면을 보이는 영역에 고정 */
+(function(){const vv=window.visualViewport;if(!vv||!matchMedia('(max-width:430px)').matches)return;const ph=document.querySelector('.phone');
+ const f=()=>{ph.style.height=vv.height+'px';ph.style.transform='translateY('+vv.offsetTop+'px)';if(window.scrollY)window.scrollTo(0,0);const c=document.getElementById('chat');if(c&&cur==='chat')c.scrollTop=c.scrollHeight;};
+ vv.addEventListener('resize',f);vv.addEventListener('scroll',f);document.addEventListener('focusin',()=>setTimeout(f,300));f();})();
 </script>
 </body>
 </html>
