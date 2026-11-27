@@ -224,7 +224,8 @@ h2{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.6px}
 .cal2 .cc .dots{display:flex;gap:3px;justify-content:center;align-items:center;height:7px;margin-top:4px}
 .cal2 .cc .dots i{width:5px;height:5px;border-radius:50%}.cal2 .cc .dots em{font-style:normal;font-size:9px;color:var(--muted);line-height:5px}
 .adot{width:12px;height:12px;border-radius:50%;flex:none;margin:0 2px 0 4px}
-.calKey{display:flex;justify-content:flex-end;gap:12px;font-size:11px;color:var(--muted);margin:6px 4px 0}.calKey i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.cal2 .cc.iv .dn{background:#d3f0df;color:#17613f;font-weight:800}.cal2 .cc.iv.sel .dn{background:#2b2f36;color:#fff;box-shadow:0 0 0 3px #bfe8d0}.calKey .ivk{background:#bfe8d0;width:10px!important;height:10px!important}
+.calKey{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 12px;font-size:11px;color:var(--muted);margin:6px 4px 0}.calKey i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:1px}
 
 .nprog{flex:1;height:5px;border-radius:3px;background:#eceef2;margin:0 12px;overflow:hidden}.nprog i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .25s}
 .nq{font-size:24px;font-weight:800;margin:14px 0 6px}.nsub{font-size:14px;color:var(--muted);margin-bottom:22px}
@@ -471,7 +472,7 @@ h2{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.6px}
  <div class="body">
   <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:16px"><button class="ib" onclick="calMove(-1)">‹</button><span id="calTitle"></span><button class="ib" onclick="calMove(1)">›</button></div>
   <div class="cal cal2" id="cal"></div>
-  <div class="calKey"><span><i style="background:#8b7ee8"></i>기록 완료</span><span><i style="background:#f2a65a"></i>기록 전</span></div>
+  <div class="calKey"><span style="flex-basis:100%;text-align:right"><i class="ivk"></i>인터뷰한 날</span><span><i style="background:#8b7ee8"></i>기록 완료</span><span><i style="background:#f2a65a"></i>기록 전</span></div>
   <div class="sec" id="calT"></div>
   <div id="calList"></div>
  </div>
@@ -481,6 +482,7 @@ h2{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.6px}
 <section class="scr" id="s-me">
  <div class="top"><div style="font-weight:800;font-size:20px">마이</div><div></div></div>
  <div class="body" id="meBody"></div>
+ <div style="text-align:center;font-size:11px;color:#b5b9c1;padding:2px 0 10px">빌드 0541</div>
 </section>
 
 <div class="tabs" id="tabs">
@@ -968,6 +970,7 @@ const dstr=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
 const aEnd=a=>a.e||(a.s<=TODAY?TODAY:a.s);
 const colOf=a=>'#8b7ee8';
 const on=(a,ds)=>a.s<=ds&&ds<=aEnd(a);
+const IVD=new Set(INT.map(x=>{const m=x.d.match(/(\d+)월 (\d+)일/);return '2026-'+String(m[1]).padStart(2,'0')+'-'+String(m[2]).padStart(2,'0');}));
 function renderCal(){
  document.getElementById('calTitle').textContent=calY+'년 '+(calM+1)+'월';
  const first=new Date(calY,calM,1).getDay(),last=new Date(calY,calM+1,0).getDate(),SHOW=3;
@@ -976,7 +979,7 @@ function renderCal(){
  for(let d=1;d<=last;d++){
   const ds=dstr(calY,calM,d),day=ACTS.filter(a=>on(a,ds));
   const dots=(day.some(a=>a.ri!=null&&RECS[a.ri].f.some(Boolean))?'<i style="background:#8b7ee8"></i>':'')+(day.some(a=>a.ri==null||!RECS[a.ri].f.some(Boolean))?'<i style="background:#f2a65a"></i>':'')+(day.length>2?'<em>+</em>':'');
-  h+='<button class="cc'+(ds===TODAY?' today':'')+(ds===calSelD?' sel':'')+'" onclick="calPick(\''+ds+'\')"><span class="dn">'+d+'</span><span class="dots">'+dots+'</span></button>';}
+  h+='<button class="cc'+(IVD.has(ds)?' iv':'')+(ds===TODAY?' today':'')+(ds===calSelD?' sel':'')+'" onclick="calPick(\''+ds+'\')"><span class="dn">'+d+'</span><span class="dots">'+dots+'</span></button>';}
  document.getElementById('cal').innerHTML=h;
  renderCalList();}
 function actCard(a){
