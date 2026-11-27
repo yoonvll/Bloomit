@@ -40,6 +40,7 @@ h2{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.6px}
 .rec .tx{flex:1;min-width:0}
 .tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:8px;background:var(--soft);color:#5d6470;margin-right:4px}
 .tag.g{background:#e5f4eb;color:var(--mint-ink)}.tag.o{background:#fff0df;color:#b66b1d}
+.fabx{position:absolute;left:50%;bottom:96px;margin-left:-28px;width:56px;height:56px;border-radius:50%;background:rgba(30,35,45,.8);color:#fff;font-size:22px;display:grid;place-items:center;opacity:0;pointer-events:none;transform:scale(.7);transition:.18s;z-index:6}.fabx.on{opacity:1;transform:scale(1)}.fabx.hot{background:#e5484d;transform:scale(1.25)}
 .fab{position:absolute;right:16px;bottom:84px;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(30,40,50,.18);display:grid;place-items:center;z-index:5}
 /* chat */
 .chat{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:#fafbfa;scrollbar-width:none}
@@ -345,7 +346,6 @@ h2{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.6px}
 .onbt{white-space:pre-line;line-height:1.32;font-size:24px;font-weight:800;letter-spacing:-.6px;text-align:center;margin-top:12px}.onbd{font-size:14.5px;color:#6b717d;text-align:center;line-height:1.6;margin:10px 0 0;white-space:pre-line;flex:1}
 .onbdots{display:flex;gap:7px;margin:8px 0 16px}.onbdots i{width:7px;height:7px;border-radius:50%;background:#dfe2e7}.onbdots i.on{background:var(--ink);width:20px;border-radius:4px}
 .onbbt{width:100%;flex:none}
-@media(max-height:760px){.onbfade>:nth-child(-n+2){display:none}.onbfade{padding-top:6px}.onb{padding:46px 22px calc(16px + env(safe-area-inset-bottom))}.onbk{margin-top:16px}.onbt{font-size:22px;margin-top:8px}.onbd{font-size:13.5px;margin-top:6px}.onbdots{margin:6px 0 10px}}
 .onbchat{display:flex;flex-direction:column;gap:10px;width:100%;max-width:300px}.onbchat .b{max-width:90%}
 .onbfl{display:flex;flex-direction:column;align-items:center;gap:14px}.onbfl .row{display:flex;gap:8px}.onbfl .row span{font-size:12px;font-weight:800;color:#fff;border-radius:999px;padding:4px 10px}
 .onbc{display:flex;flex-direction:column;gap:10px;width:100%;padding:0 20px}.onbc .b{max-width:92%;font-size:14px}.onbar{align-self:center;font-size:12px;font-weight:800;color:#2f9a6c;margin:2px 0}
@@ -489,7 +489,7 @@ h2{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.6px}
  <button data-t="cal" onclick="nav('cal')"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>캘린더</button>
  <button data-t="me" onclick="nav('me')"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>마이</button>
 </div>
-<button class="fab" id="fab" onclick="if(fabDrag){fabDrag=false;return;}openBot()"><span id="fabF"></span></button>
+<div class="fabx" id="fabX">✕</div><button class="fab" id="fab" onclick="if(fabDrag){fabDrag=false;return;}openBot()"><span id="fabF"></span></button>
 <div class="dlg" id="pfm"><div class="dc" id="pfmC"></div></div>
 <div class="bpop" id="bpop"><div class="bpc"><button class="bpx" onclick="bpClose()" aria-label="닫기">✕</button><div class="k1" id="bpk1">인터뷰 완료!</div><div class="k2" id="bpk2">내 안의 강점을 발견했어요</div><div class="ks" id="bps"></div><div class="kmain" id="bpk"></div><div class="nt" id="bpnt">지금까지의 답변과 경험 카드는 이 활동에 저장됐어요</div></div></div>
 <div class="ntfov" id="ntfov" onclick="ntfClose()"><div class="ntf" onclick="event.stopPropagation()"><div class="ntft">알림</div><div id="ntfL"></div></div></div>
@@ -580,6 +580,8 @@ let onbI=0;
 function onbRender(){const o=ONB[onbI];document.getElementById('onbIll').innerHTML=o.ill();document.getElementById('onbT').textContent=o.t;document.getElementById('onbK').textContent=o.k;document.getElementById('onbD').textContent=o.d;
  document.getElementById('onbDots').innerHTML=ONB.map((_,i)=>'<i class="'+(i===onbI?'on':'')+'"></i>').join('');document.getElementById('onbBtn').textContent=onbI===ONB.length-1?'시작하기':'다음';}
 function onbOpen(){onbI=0;onbRender();document.getElementById('onb').classList.add('on');}
+function onbPrev(){if(onbI>0){onbI--;onbRender();}}
+(function(){const o=document.getElementById('onb');let sx=null,sy=0;o.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;});o.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4){if(dx<0)onbNext();else onbPrev();}});o.addEventListener('pointercancel',()=>{sx=null;});o.style.touchAction='pan-y';})();
 function onbNext(){if(onbI>=ONB.length-1){onbClose();return;}onbI++;onbRender();}
 function onbClose(){document.getElementById('onb').classList.remove('on');}
 let AF='';function archGo(n){AT='';AF=n;document.getElementById('archHome').style.display='none';document.getElementById('archSearch').style.display='none';
@@ -599,7 +601,7 @@ function nav(s){
  document.getElementById('s-'+s).classList.add('on');cur=s;
  const hideTabs=(s==='chat'||s==='detail'||s==='bot'||s==='new');
  document.getElementById('tabs').style.display=hideTabs?'none':'flex';
- document.getElementById('fab').style.display=(s==='chat'||s==='bot'||s==='me'||s==='new')?'none':'grid';
+ document.getElementById('fab').style.display=(fabGone||s==='chat'||s==='bot'||s==='me'||s==='new')?'none':'grid';
  if(!fabMoved)document.getElementById('fab').style.bottom=(hideTabs&&s!=='detail')?'24px':'84px';
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===(s==='detail'?'arch':s)));
 }
@@ -903,15 +905,19 @@ function dtab(n){
  if(n===3)el.innerHTML=cardTab();
 }
 /* 챗봇 버튼: 드래그로 위치 이동 */
-let fabMoved=false,fabDrag=false;
+let fabMoved=false,fabDrag=false;var fabGone=false;
 (function(){const f=document.getElementById('fab'),ph=document.getElementById('phone');let sx,sy,ox,oy,down=false;
  f.style.touchAction='none';
  f.addEventListener('pointerdown',e=>{down=true;fabDrag=false;sx=e.clientX;sy=e.clientY;const r=f.getBoundingClientRect(),pr=ph.getBoundingClientRect();ox=r.left-pr.left;oy=r.top-pr.top;f.setPointerCapture(e.pointerId);});
  f.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!fabDrag&&Math.hypot(dx,dy)<6)return;fabDrag=true;fabMoved=true;
   const pr=ph.getBoundingClientRect(),w=f.offsetWidth,h=f.offsetHeight;
   const x=Math.max(6,Math.min(pr.width-w-6,ox+dx)),y=Math.max(6,Math.min(pr.height-h-6,oy+dy));
-  f.style.right='auto';f.style.bottom='auto';f.style.left=x+'px';f.style.top=y+'px';});
- const up=()=>{down=false;if(fabDrag)setTimeout(()=>{fabDrag=false;},0);};
+  f.style.right='auto';f.style.bottom='auto';f.style.left=x+'px';f.style.top=y+'px';
+  const X=document.getElementById('fabX');X.classList.add('on');const a=f.getBoundingClientRect(),b=X.getBoundingClientRect();
+  X.classList.toggle('hot',Math.hypot(a.left+a.width/2-(b.left+b.width/2),a.top+a.height/2-(b.top+b.height/2))<64);});
+ const up=()=>{down=false;const X=document.getElementById('fabX');const hot=X.classList.contains('hot');X.classList.remove('on','hot');
+  if(fabDrag&&hot){fabGone=true;f.style.display='none';mToast('챗봇 버튼을 숨겼어요. 새로고침하면 다시 나타나요');}
+  if(fabDrag)setTimeout(()=>{fabDrag=false;},0);};
  f.addEventListener('pointerup',up);f.addEventListener('pointercancel',up);})();
 /* 새 기록: 1) 활동명 → 2) 선택 정보 → 인터뷰 */
 let NW={n:0,t:'',sum:'',s:'',e:'',tags:[],folder:'',link:''};
